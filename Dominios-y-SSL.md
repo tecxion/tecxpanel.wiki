@@ -51,6 +51,19 @@ El error `too many failed authorizations` significa que hubo **5 intentos fallid
 - Después puedes activar la nube naranja si quieres; en Cloudflare usa el modo SSL **Full (strict)**.
 - El correo **siempre** en gris (ver [Correo](Correo)).
 
+## Certificado wildcard (`*.midominio.es`) 🟡
+
+*Desde la 2.13.* Un único certificado para el dominio **y todos sus subdominios**. Let's Encrypt lo valida con un registro TXT (reto DNS-01) que el panel crea él solo usando la API de tu proveedor de DNS, así que el DNS del dominio tiene que estar en **Cloudflare** o **IONOS**. No hace falta el puerto 80 ni que el dominio apunte ya al servidor.
+
+1. **Consigue la credencial**
+   - **Cloudflare**: *My Profile → API Tokens → Create Token*, plantilla **Edit zone DNS**, limitada a tu zona.
+   - **IONOS**: crea una API key en *developer.hosting.ionos.es*. Se pega entera: `prefijo.secreto`.
+2. En **SSL / HTTPS → Certificado wildcard**, elige el proveedor, pega la credencial y pulsa **Guardar credencial**. El panel la prueba contra la API y la guarda cifrada.
+3. Escribe el dominio (`midominio.es`) y pulsa **Emitir wildcard**. Tarda unos minutos: el panel espera a que el TXT se vea en los DNS de la zona y lo borra al terminar. El certificado se llama `wildcard.midominio.es`.
+4. En la lista, **Usar en sitio** lo activa en un subdominio que ya exista en *Sitios web* (por ejemplo `blog.midominio.es`), con redirección a HTTPS.
+
+Se **renueva solo**, igual que los demás. Ojo: `*.midominio.es` cubre `blog.midominio.es` pero **no** `a.blog.midominio.es`.
+
 ## HTTPS para el propio panel
 
 ```bash
