@@ -34,6 +34,19 @@ También puedes subir o editar ficheros en cualquier momento desde **[Archivos](
 - Cada sitio tiene sus propios **logs** (visitas y errores) en **Logs del sistema**.
 - Si necesitas una base de datos (WordPress, por ejemplo), créala en **[Bases de datos](Bases-de-datos)**. Para WordPress es más fácil el **[Catálogo](Catalogo-y-n8n)**.
 
+## Staging: probar cambios sin tocar la web real 🟡
+
+Desde la 2.12, el botón **🧪 Staging** de un sitio crea una **copia de pruebas** en otro dominio (por ejemplo `staging.midominio.es`; antes crea su registro **A** apuntando al servidor).
+
+1. Pulsa **🧪 Staging** y revisa el dominio propuesto.
+2. Marca **Copiar también la base de datos** si tu web usa una (WordPress, tiendas…). Así el staging tiene la suya propia. **Sin copiarla, lo que hagas en el staging cambiaría la web real.** En WordPress, el `wp-config.php` del staging se ajusta solo para usar esa copia y su propio dominio.
+3. Haz tus cambios en el staging. Los buscadores no lo indexan.
+4. Cuando esté listo, pulsa **Publicar** en el staging. Sus ficheros pasan a producción con un cambio instantáneo.
+
+Al publicar, producción **conserva** su `wp-config.php`, su `.env` y las imágenes que se hayan subido mientras tanto. **La base de datos de producción no se toca**: así no pierdes pedidos, comentarios ni usuarios nuevos. Si en el staging cambiaste contenido (textos de páginas, ajustes de WordPress…), repite esos cambios en producción.
+
+¿Algo ha ido mal? El botón **↩** de producción **deshace la publicación** y vuelve a los ficheros de antes.
+
 ## Seguridad de las webs PHP 🟡
 
 Los sitios PHP vienen protegidos por defecto:
