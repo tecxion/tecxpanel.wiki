@@ -43,3 +43,13 @@ Pídele a Claude cosas como *"¿cómo está mi servidor?"*, *"¿qué certificado
 Con control total, la herramienta `ejecutar_comando` funciona como una terminal: hasta 110 segundos por comando y devuelve los últimos 64 KB de salida.
 
 Guía técnica completa: [`mcp/README.md`](https://github.com/tecxion/tecxpanel/blob/main/mcp/README.md).
+
+## Asistente IA dentro del panel (2.17)
+
+Chat en el propio panel (**Asistente IA**, en el menú) que consulta tu servidor con las mismas herramientas que el servidor MCP: estado, sitios, apps, contenedores, logs, certificados y copias. Usa Claude con tu propia clave de API de Anthropic, guardada cifrada. Para **reiniciar** una app o un contenedor, **crear una copia** o **renovar un certificado** te pide permiso con un botón; nunca ejecuta comandos de shell.
+
+1. Crea una clave en [console.anthropic.com](https://console.anthropic.com/settings/keys).
+2. En el panel abre **Asistente IA**, pega la clave y elige el modelo (Opus es el más capaz; Haiku, el más barato).
+3. Pregunta en lenguaje normal: «¿qué contenedores están parados?», «¿caduca algún certificado este mes?».
+
+> Lo que el asistente consulta (incluidos logs) se envía a Anthropic para responder. El consumo se cobra en tu cuenta de Anthropic.
