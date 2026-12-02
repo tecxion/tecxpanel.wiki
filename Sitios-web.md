@@ -47,6 +47,22 @@ Al publicar, producción **conserva** su `wp-config.php`, su `.env` y las imáge
 
 ¿Algo ha ido mal? El botón **↩** de producción **deshace la publicación** y vuelve a los ficheros de antes.
 
+## Seguridad del sitio: límite, países y WAF 🟡
+
+*Desde la 2.14.* El botón 🛡 de cada sitio abre tres protecciones que aplica Nginx:
+
+| Protección | Qué hace | Recomendado |
+|---|---|---|
+| **Límite de peticiones por IP** | Cada visitante puede hacer N peticiones por segundo (con ráfagas de hasta 4×). El exceso recibe un error **429**. Frena bots y ataques de fuerza bruta. | `10` para una web normal; `0` lo desactiva. |
+| **WAF básico** | Bloquea escáneres de vulnerabilidades (sqlmap, nikto, wpscan…), intentos típicos de inyección SQL/XSS en la URL y el acceso a `.env`, `.git` o copias `.sql`/`.bak`. | Actívalo siempre. |
+| **Bloqueo por país** | *Bloquear* una lista de países, o *permitir solo* unos (códigos de 2 letras: `ES, PT, FR`). | Útil si tu público es de un país concreto. |
+
+Para el bloqueo por país, la primera vez pulsa **Instalar**: el panel añade el módulo `geoip2` de Nginx y la base gratuita de países de [DB-IP](https://db-ip.com). Pulsa **Actualizar** una vez al mes para refrescarla.
+
+- La validación de **Let's Encrypt** y las IPs sin país (tu red local, el propio servidor) **nunca** se bloquean, así que los certificados se siguen renovando.
+- Si Nginx no aceptara las reglas, el panel **deja todo como estaba**.
+- Las IPs que bloquea **Fail2Ban** se ven y se desbloquean en **Logs → Fail2Ban**.
+
 ## Seguridad de las webs PHP 🟡
 
 Los sitios PHP vienen protegidos por defecto:
