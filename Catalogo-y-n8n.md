@@ -11,13 +11,26 @@ En **Catálogo apps** instalas aplicaciones conocidas sin configurar nada a mano
 | **Nextcloud** | Tu propia "nube" de ficheros, calendario y contactos. |
 | **Vaultwarden** | Gestor de contraseñas compatible con Bitwarden. |
 | **Uptime Kuma** | Vigila tus webs y te avisa si se caen. |
+| **Gitea** *(2.15)* | Tu propio GitHub: repositorios, issues y pull requests. |
+| **Plausible Analytics** *(2.15)* | Estadísticas de visitas sin cookies. Necesita ~2 GB de RAM. |
+| **Immich** *(2.15)* | Copia de fotos y vídeos del móvil, tipo Google Fotos. Necesita ~4 GB de RAM. |
+| **Supabase** *(2.15)* | Backend completo: PostgreSQL, usuarios, API y almacenamiento. ~4 GB de RAM. |
+| **MinIO** *(2.15)* | Almacenamiento compatible con S3 (fork comunitario `pgsty/minio`). |
+| **Ollama + Open WebUI** *(2.15)* | IA en tu propio servidor con interfaz de chat. Lento sin GPU. |
 
 Al instalar eliges:
-- **Cómo se ejecuta**: en **Docker**, de forma **nativa** (PHP-FPM) o con **PM2**, según la app.
+- **Cómo se ejecuta**: en **Docker**, de forma **nativa** (PHP-FPM), con **PM2** o con **Docker Compose** (las apps de varios contenedores), según la app.
 - **Dominio** (opcional) y si quieres **HTTPS** automático.
 - La **base de datos** la crea el panel por ti.
 
 Si algo falla a mitad, la instalación se deshace sola.
+
+### Apps de Docker Compose 🟡
+
+- Las contraseñas y claves se generan nuevas en cada instalación y se muestran **una sola vez** al terminar. Quedan también en `/opt/txpl/data/catalog/<app>/.env` (solo root).
+- Ningún puerto queda abierto a Internet: todo escucha en `127.0.0.1` y se llega por el **dominio** que pongas. Sin dominio, usa un túnel SSH.
+- En **Immich** y **Open WebUI**, la **primera cuenta** que se registra es la de administrador: créala nada más instalar.
+- Al desinstalar sin marcar «borrar datos», la carpeta de la app se conserva. Para reinstalar, muévela o bórrala antes: el panel no la pisa, porque puede tener tus datos (p. ej. las fotos de Immich).
 
 > Consejo: para vigilar que tu servidor está vivo, instala **Uptime Kuma en otro servidor**. Si el VPS entero se cae, nada dentro de él podrá avisarte.
 
