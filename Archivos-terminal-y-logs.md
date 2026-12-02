@@ -8,6 +8,7 @@ Un explorador de ficheros del servidor, como el de tu ordenador:
 - **Subir** arrastrando (con barra de progreso) y **descargar**.
 - **Comprimir** y **descomprimir** ZIP y tar.gz.
 - **Editar** ficheros de texto en el navegador. El guardado es seguro (no deja ficheros a medias) y avisa si el fichero es binario.
+- Desde la 2.16 el editor **resalta el código** según la extensión, numera las líneas, **busca y reemplaza** (Ctrl/Cmd+F), comenta líneas (Ctrl/Cmd+/) y guarda con **Ctrl/Cmd+S**. El editor del `.env` de las apps es el mismo.
 - **Vista previa** de HTML en un entorno aislado.
 
 Tus webs están en `/var/www/<dominio>/public/` y tus apps en `/var/www/<nombre>/`.
