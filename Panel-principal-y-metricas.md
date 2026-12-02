@@ -14,7 +14,7 @@ La pantalla de inicio te dice de un vistazo cómo está tu servidor.
 La tarjeta **Historial** guarda una muestra cada 5 minutos y la conserva **30 días**. Elige **24 h**, **7 días** o **30 días** para ver:
 
 - Una gráfica con **CPU**, **RAM** y **disco**, con la media y el máximo de cada uno.
-- Las **peticiones por sitio**: qué webs y apps reciben más visitas. Se cuentan desde los logs de Nginx de cada dominio.
+- Las **peticiones y los errores 5xx por sitio**: qué webs y apps reciben más visitas y cuáles están fallando. Se cuentan desde los logs de Nginx de cada dominio.
 - Una **previsión del disco**: si el disco crece, te dice cuántos días faltan para que se llene. Si son menos de 7, sale en rojo y, si tienes las [notificaciones](Notificaciones-y-Telegram) activadas, te llega un aviso.
 
 > Tras instalar o actualizar, las gráficas tardan en llenarse. La previsión necesita al menos 12 horas de datos.

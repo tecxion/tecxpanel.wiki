@@ -6,7 +6,12 @@ El panel te avisa en el móvil o por email cuando algo va mal, sin que tengas qu
 
 - **Disco** por encima del umbral que elijas (por defecto 90 %).
 - **Disco que se llenará pronto**: si, al ritmo de la última semana, se llenará en menos de 7 días (desde la 2.9).
+- **CPU o RAM altas de forma sostenida**: por encima del 90 % de media durante 30 minutos (un pico suelto no avisa). Desde la 2.11.
 - **Servicio caído** (Nginx, MySQL, PostgreSQL, Redis, SSH) o **contenedor** del panel parado, y cuando **se recupera**. Hay protección anti-"parpadeo": no te llena de avisos si algo se cae y levanta en segundos.
+- **App caída o reiniciándose en bucle**: una de tus apps que debería estar en marcha y no lo está, o que se reinicia 3 o más veces en un minuto (normalmente porque falla al arrancar). Desde la 2.11.
+- **Web con muchos errores 5xx**: al menos 20 errores del servidor y un 20 % de las visitas en 5 minutos. Desde la 2.11.
+
+En Ajustes, la casilla de **Recursos** cubre disco, CPU y RAM, y la de **Caídas** cubre servicios, contenedores, apps y errores 5xx.
 - **Certificados SSL** a punto de caducar (15, 7 y 1 día).
 - **PHP sin parchear**.
 - **Seguridad**: IP bloqueada por intentos de contraseña, inicio de sesión desde una IP nueva.
