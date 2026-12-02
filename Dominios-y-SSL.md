@@ -70,3 +70,14 @@ Se **renueva solo**, igual que los demás. Ojo: `*.midominio.es` cubre `blog.mid
 sudo txpl panel:ssl panel.midominio.es
 ```
 (Antes, crea el registro A `panel` → IP del VPS.)
+
+## Registros DNS desde el panel (2.18)
+
+Si el DNS de tu dominio está en **Cloudflare** o **IONOS**, la página **DNS** del menú gestiona sus registros sin entrar en el proveedor.
+
+1. Conecta la cuenta con su credencial de API (la misma que en el certificado wildcard; si ya la pusiste, aparece directamente).
+2. Elige el dominio: verás todos sus registros.
+3. **Añadir registro**: tipo (A, AAAA, CNAME, MX, TXT o CAA), nombre (`www`, `@` para el dominio raíz) y contenido. **IP de este servidor** rellena la IP para apuntar un subdominio a tu VPS.
+4. El lápiz edita el contenido, TTL, prioridad (MX) y, en Cloudflare, el proxy. La papelera lo borra.
+
+> Los registros NS y SOA se muestran pero no se pueden tocar desde el panel. Cambiar o borrar un registro afecta al momento a lo que dependa de él (web, correo). Para emitir SSL por HTTP deja el proxy de Cloudflare apagado (nube gris).
