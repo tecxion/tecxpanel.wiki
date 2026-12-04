@@ -36,3 +36,17 @@ Pasos: instala **rclone** desde **Plugins**, elige el tipo, rellena las credenci
 > ⚠️ Si activas el cifrado, **guarda esa contraseña fuera del servidor** (en tu gestor de contraseñas). Sin ella no podrás abrir las copias si pierdes el VPS.
 
 > ⚠️ Las copias **locales** incluyen el `.env` del panel y los volcados de tus bases de datos **sin cifrar**. Trátalas como información sensible.
+
+## Copias incrementales (restic) 🟡
+
+Desde la 2.20, con el destino remoto ya configurado, la tarjeta **Copias incrementales** activa [restic](https://restic.net) (el panel lo instala si falta):
+
+- Cada copia sube **solo lo que cambió** desde la anterior: tarda menos y ocupa mucho menos que subir un `.tar.gz` entero cada día.
+- Van **siempre cifradas** con la contraseña que eliges al activarlas (mínimo 12 caracteres).
+- Se conservan **7 diarias, 4 semanales y 12 mensuales**; las demás se borran solas.
+- Con ellas activas, la **programación** hace copias incrementales en lugar de `.tar.gz` locales.
+- **Restaurar** descarga la copia, la guarda también como copia local normal, crea antes una copia de seguridad de lo que va a sobrescribir y la aplica entera.
+
+> ⚠️ **Guarda la contraseña fuera del servidor.** Sin ella nadie puede recuperar estas copias.
+
+**Si pierdes el VPS:** instala el panel en uno nuevo, configura el **mismo destino remoto** y activa las copias incrementales con la **misma contraseña**. Verás las copias que había y podrás restaurarlas.
