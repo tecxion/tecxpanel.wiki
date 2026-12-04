@@ -53,6 +53,10 @@ Cada vez que la app se actualiza desde Git (con el botón **Sincronizar y desple
 
 En la ventana **Git / Webhook**, la sección **Versiones anteriores** lista las últimas copias con su fecha y commit. **Volver a esta** cambia de versión **al instante**, sin reinstalar ni compilar. La versión que dejas también se guarda, así que puedes deshacerlo. Tu `.env` actual se conserva.
 
+### Actualizar sin cortes (2.19)
+
+Las apps Node que arrancan con `node archivo.js` (o con `npm start` cuando su script es `node archivo.js`) van en **modo cluster** de PM2 con una sola instancia, que gasta la misma RAM. Al actualizar desde Git, por webhook o al volver a una versión, la versión nueva arranca **antes** de parar la vieja, así que nadie ve un error. Las apps creadas antes de la 2.19 cambian solas en su próxima actualización; esa primera vez todavía hay un corte de 1-2 s. Python, `next start` y comandos con opciones siguen como antes.
+
 > Se guardan las **4 últimas** versiones (cada una ocupa lo mismo que la app, `node_modules` incluido). Si tu app guarda datos en su propia carpeta (una base SQLite, subidas…), al volver atrás esos ficheros vuelven también a como estaban; no se pierden, quedan en la versión «descartada».
 
 ## Variables de entorno (`.env`) con historial — 2.10
