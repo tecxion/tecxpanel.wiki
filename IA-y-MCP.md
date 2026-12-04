@@ -10,7 +10,7 @@ Puedes dejar que una IA como **Claude** consulte (y, si quieres, gestione) tu se
 
 | Ámbito | Qué permite | Caducidad |
 |---|---|---|
-| **Solo lectura** (por defecto) | Ver estado, apps, contenedores, logs, SSL y copias. | 30 / 90 / 365 días |
+| **Solo lectura** (por defecto) | Ver estado, historial de CPU/RAM/disco, apps y sus versiones, contenedores, logs, SSL y copias. | 30 / 90 / 365 días |
 | **Lectura y acciones** | Lo anterior + reiniciar apps y contenedores, crear copias completas y renovar SSL. | 30 / 90 / 365 días |
 | **Control total** | Casi todo el panel, incluida la **ejecución de comandos como root**. | 7 / 30 días |
 
@@ -46,7 +46,7 @@ Guía técnica completa: [`mcp/README.md`](https://github.com/tecxion/tecxpanel/
 
 ## Asistente IA dentro del panel (2.17)
 
-Chat en el propio panel (**Asistente IA**, en el menú) que consulta tu servidor con las mismas herramientas que el servidor MCP: estado, sitios, apps, contenedores, logs, certificados y copias. Usa Claude con tu propia clave de API de Anthropic, guardada cifrada. Para **reiniciar** una app o un contenedor, **crear una copia** o **renovar un certificado** te pide permiso con un botón; nunca ejecuta comandos de shell.
+Chat en el propio panel (**Asistente IA**, en el menú) que consulta tu servidor con las mismas herramientas que el servidor MCP: estado, historial de CPU/RAM/disco, sitios, apps, contenedores, logs, certificados y copias. Usa Claude con tu propia clave de API de Anthropic, guardada cifrada. Para **reiniciar** una app o un contenedor, **crear una copia** o **renovar un certificado** te pide permiso con un botón; nunca ejecuta comandos de shell.
 
 1. Crea una clave en [console.anthropic.com](https://console.anthropic.com/settings/keys).
 2. En el panel abre **Asistente IA**, pega la clave y elige el modelo (Opus es el más capaz; Haiku, el más barato).
